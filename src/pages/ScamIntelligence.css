@@ -1,0 +1,430 @@
+.intelligence-page {
+  min-height: 100vh;
+  background: #f5f7fc;
+  color: #17233d;
+  font-family: Arial, sans-serif;
+}
+
+.intelligence-header {
+  min-height: 78px;
+  padding: 16px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  border-bottom: 1px solid #e8edf5;
+}
+
+.intelligence-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #14213d;
+  text-decoration: none;
+}
+
+.intelligence-brand-icon {
+  font-size: 32px;
+}
+
+.intelligence-brand strong,
+.intelligence-brand small {
+  display: block;
+}
+
+.intelligence-brand strong {
+  font-size: 21px;
+}
+
+.intelligence-brand small {
+  margin-top: 4px;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: #71809a;
+}
+
+.intelligence-nav {
+  display: flex;
+  gap: 28px;
+}
+
+.intelligence-nav a {
+  color: #475570;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.intelligence-nav a:hover {
+  color: #315de8;
+}
+
+.intelligence-hero {
+  padding: 95px 8% 100px;
+  background: linear-gradient(120deg, #101c3b, #193d78);
+  color: white;
+}
+
+.intelligence-eyebrow,
+.intelligence-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.intelligence-eyebrow {
+  color: #a9c5ff;
+}
+
+.intelligence-live-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 9px;
+  border-radius: 50%;
+  background: #50dfaa;
+}
+
+.intelligence-hero h1 {
+  margin: 24px 0 18px;
+  font-size: clamp(38px, 5vw, 62px);
+  line-height: 1.12;
+}
+
+.intelligence-hero h1 span {
+  color: #8eb5ff;
+}
+
+.intelligence-hero p {
+  max-width: 620px;
+  color: #d1dcf1;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.intelligence-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 30px;
+}
+
+.intelligence-primary-btn,
+.intelligence-secondary-btn {
+  display: inline-block;
+  padding: 15px 22px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.intelligence-primary-btn {
+  background: #4778f5;
+  color: white;
+}
+
+.intelligence-secondary-btn {
+  border: 1px solid #7893c1;
+  color: white;
+}
+
+.intelligence-content {
+  max-width: 1250px;
+  margin: auto;
+  padding: 75px 30px;
+}
+
+.intelligence-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+}
+
+.intelligence-label {
+  color: #4168d8;
+}
+
+.intelligence-section-heading h2,
+.intelligence-support h2 {
+  margin: 12px 0;
+  font-size: 32px;
+}
+
+.intelligence-section-heading p,
+.intelligence-support p {
+  color: #748099;
+  line-height: 1.7;
+}
+
+.intelligence-report-count {
+  padding: 9px 14px;
+  border-radius: 20px;
+  background: #e7edff;
+  color: #315bd4;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.intelligence-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 35px;
+  padding: 0 18px;
+  min-height: 60px;
+  background: white;
+  border: 1px solid #e2e8f2;
+  border-radius: 10px;
+}
+
+.intelligence-search span {
+  font-size: 28px;
+  color: #7183a2;
+}
+
+.intelligence-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #17233d;
+  font-size: 14px;
+}
+
+.intelligence-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 25px 0 30px;
+}
+
+.intelligence-filters button {
+  padding: 11px 16px;
+  border: 1px solid #e0e6f0;
+  border-radius: 7px;
+  background: white;
+  color: #586780;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.intelligence-filters button.active {
+  background: #315fe5;
+  border-color: #315fe5;
+  color: white;
+}
+
+.intelligence-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.intelligence-card {
+  padding: 27px;
+  background: white;
+  border: 1px solid #e8edf5;
+  border-radius: 13px;
+  box-shadow: 0 5px 20px rgba(24, 44, 84, 0.04);
+}
+
+.intelligence-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.intelligence-card-icon {
+  font-size: 27px;
+  color: #426de2;
+}
+
+.intelligence-status {
+  padding: 7px 10px;
+  border-radius: 20px;
+  background: #fff3df;
+  color: #94611c;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.intelligence-category {
+  display: block;
+  margin-top: 22px;
+  color: #4268d8;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.intelligence-card h3 {
+  margin: 12px 0;
+  font-size: 20px;
+}
+
+.intelligence-card > p {
+  color: #748099;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.intelligence-indicators {
+  margin-top: 23px;
+  padding: 17px;
+  background: #f6f8fd;
+  border-radius: 8px;
+}
+
+.intelligence-indicators strong {
+  font-size: 13px;
+}
+
+.intelligence-indicators ul {
+  padding-left: 20px;
+  margin-bottom: 0;
+  color: #68758c;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.intelligence-card-link {
+  display: inline-block;
+  margin-top: 22px;
+  color: #315fe5;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.intelligence-empty {
+  grid-column: 1 / -1;
+  padding: 45px;
+  text-align: center;
+  background: white;
+  border-radius: 12px;
+}
+
+.intelligence-empty p {
+  color: #748099;
+}
+
+.intelligence-empty button {
+  padding: 11px 17px;
+  border: none;
+  border-radius: 7px;
+  background: #315fe5;
+  color: white;
+  cursor: pointer;
+}
+
+.intelligence-disclaimer {
+  display: flex;
+  gap: 15px;
+  max-width: 1190px;
+  margin: 0 auto 70px;
+  padding: 22px;
+  background: #fff8e9;
+  border: 1px solid #f0dfb8;
+  border-radius: 10px;
+  color: #74531c;
+}
+
+.intelligence-disclaimer p {
+  margin-bottom: 0;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.intelligence-support {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+  padding: 65px 8%;
+  background: white;
+}
+
+.intelligence-support h2 {
+  max-width: 600px;
+}
+
+.intelligence-support-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.intelligence-support-actions a {
+  padding: 13px 17px;
+  border-radius: 7px;
+  background: #315fe5;
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.intelligence-support-actions a:last-child {
+  background: #eaf0ff;
+  color: #315fe5;
+}
+
+.intelligence-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 28px 7%;
+  background: #101c3b;
+  color: white;
+  font-size: 13px;
+}
+
+.intelligence-footer span,
+.intelligence-footer small {
+  color: #b4c2dc;
+}
+
+@media (max-width: 768px) {
+  .intelligence-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .intelligence-nav {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .intelligence-hero {
+    padding: 65px 7%;
+  }
+
+  .intelligence-section-heading,
+  .intelligence-support {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .intelligence-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .intelligence-disclaimer {
+    margin: 0 18px 45px;
+  }
+
+  .intelligence-support {
+    padding: 45px 7%;
+  }
+
+  .intelligence-footer {
+    flex-direction: column;
+  }
+}
