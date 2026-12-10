@@ -1,0 +1,233 @@
+/* =========================================
+   SCAMSHIELD - MY REPORTS PAGE
+========================================= */
+
+.my-reports-page {
+  min-height: 100vh;
+  padding: 55px 6%;
+  background: linear-gradient(
+    135deg,
+    #07152e,
+    #102c52,
+    #091a35
+  );
+  color: #f8fafc;
+  font-family: inherit;
+}
+
+/* HEADER */
+
+.my-reports-header {
+  margin-bottom: 40px;
+}
+
+.my-reports-header span {
+  display: inline-block;
+  color: #35d5df;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 14px;
+}
+
+.my-reports-header h1 {
+  font-size: clamp(30px, 4vw, 42px);
+  font-weight: 800;
+  margin: 0 0 12px;
+  color: #ffffff;
+}
+
+.my-reports-header p {
+  color: #b7c9df;
+  font-size: 15px;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.my-reports-header a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 22px;
+  background: linear-gradient(
+    120deg,
+    #12c8d6,
+    #3979f6
+  );
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 10px;
+  transition: 0.3s ease;
+  box-shadow: 0 8px 25px rgba(25, 171, 231, 0.2);
+}
+
+.my-reports-header a:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(25, 171, 231, 0.35);
+}
+
+/* REPORT SECTION */
+
+.my-reports-list {
+  margin-top: 35px;
+}
+
+.my-reports-list h2 {
+  font-size: 23px;
+  font-weight: 750;
+  margin-bottom: 25px;
+  color: #ffffff;
+}
+
+/* INDIVIDUAL REPORT CARD */
+
+.my-report-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 25px;
+  padding: 25px;
+  margin-bottom: 20px;
+  background: rgba(35, 75, 120, 0.45);
+  border: 1px solid rgba(120, 185, 240, 0.2);
+  border-radius: 16px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  transition: 0.3s ease;
+}
+
+.my-report-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(48, 211, 224, 0.55);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.my-report-card h3 {
+  color: #4edce6;
+  font-size: 19px;
+  font-weight: 750;
+  margin: 0 0 17px;
+  text-transform: capitalize;
+}
+
+.my-report-card p {
+  color: #c8d7e9;
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+
+.my-report-card p strong {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* STATUS BADGE */
+
+.my-report-status {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: 30px;
+  background: rgba(34, 197, 94, 0.13);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  color: #75f0a4;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+}
+
+/* LOADING AND ERROR */
+
+.my-reports-page > p {
+  color: #d4e4f7;
+  font-size: 15px;
+  padding: 20px;
+}
+
+.my-reports-page > p[role="alert"] {
+  padding: 18px;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  border-radius: 12px;
+  color: #ffaaaa;
+}
+
+/* EMPTY STATE */
+
+.my-reports-page > section:not(.my-reports-list) {
+  padding: 45px 25px;
+  margin-top: 30px;
+  text-align: center;
+  background: rgba(35, 75, 120, 0.4);
+  border: 1px solid rgba(120, 185, 240, 0.2);
+  border-radius: 16px;
+}
+
+.my-reports-page > section:not(.my-reports-list) h2 {
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.my-reports-page > section:not(.my-reports-list) p {
+  color: #b7c9df;
+  margin-bottom: 20px;
+}
+
+.my-reports-page > section:not(.my-reports-list) a {
+  color: #40dce5;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+  .my-reports-page {
+    padding: 35px 20px;
+  }
+
+  .my-reports-header h1 {
+    font-size: 29px;
+  }
+
+  .my-report-card {
+    flex-direction: column;
+    padding: 20px;
+    gap: 15px;
+  }
+
+  .my-report-status {
+    align-self: flex-start;
+  }
+
+  .my-reports-list h2 {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .my-reports-page {
+    padding: 25px 15px;
+  }
+
+  .my-reports-header h1 {
+    font-size: 26px;
+  }
+
+  .my-report-card {
+    padding: 17px;
+  }
+
+  .my-report-card h3 {
+    font-size: 17px;
+  }
+
+  .my-report-card p {
+    font-size: 13px;
+  }
+}

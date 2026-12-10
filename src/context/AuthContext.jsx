@@ -7,7 +7,7 @@ import {
 
 const AuthContext = createContext(null);
 
-const API_BASE_URL = "http://localhost:5000/api/auth";
+const API_BASE_URL = "https://scamshield-backend-adfb.onrender.com/api/auth";
 
 const USER_KEY = "scamshield_user";
 const TOKEN_KEY = "scamshield_token";

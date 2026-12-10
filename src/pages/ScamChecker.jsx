@@ -36,7 +36,7 @@ function ScamChecker() {
       setFeedbackType("info");
 
       const response = await fetch(
-        "http://localhost:5000/api/scam/scan",
+        "https://scamshield-backend-adfb.onrender.com/api/scam/scan",
         {
           method: "POST",
           headers: {

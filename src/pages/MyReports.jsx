@@ -1,5 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import "./MyReports.css";
+
+const API_URL =
+  "https://scamshield-backend-adfb.onrender.com/api/scam-reports/my-reports";
 
 function MyReports() {
   const [reports, setReports] = useState([]);
@@ -17,20 +21,20 @@ function MyReports() {
       }
 
       try {
-        const response = await fetch(
-          "http://localhost:5000/api/scam-reports/my-reports",
-          {
-            method: "GET",
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
-          }
-        );
+        const response = await fetch(API_URL, {
+          method: "GET",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+          },
+        });
 
         const data = await response.json();
 
         if (!response.ok) {
-          throw new Error(data.message || "Unable to load reports.");
+          throw new Error(
+            data.message || "Unable to load reports."
+          );
         }
 
         setReports(data.reports || []);
@@ -45,7 +49,11 @@ function MyReports() {
   }, []);
 
   if (loading) {
-    return <main className="my-reports-page"><p>Loading your reports...</p></main>;
+    return (
+      <main className="my-reports-page">
+        <p>Loading your reports...</p>
+      </main>
+    );
   }
 
   return (
@@ -53,8 +61,13 @@ function MyReports() {
       <header className="my-reports-header">
         <span>SCAMSHIELD REPORT CENTRE</span>
         <h1>My Submitted Reports</h1>
-        <p>View and track the scam reports you have submitted.</p>
-        <Link to="/report-scam">Submit another report →</Link>
+        <p>
+          View and track the scam reports you have submitted.
+        </p>
+
+        <Link to="/report-scam">
+          Submit another report →
+        </Link>
       </header>
 
       {error && <p role="alert">{error}</p>}
@@ -72,11 +85,20 @@ function MyReports() {
           <h2>Your reports ({reports.length})</h2>
 
           {reports.map((report) => (
-            <article className="my-report-card" key={report.id}>
+            <article
+              className="my-report-card"
+              key={report.id}
+            >
               <div>
                 <h3>{report.category}</h3>
-                <p><strong>Suspicious item:</strong> {report.suspiciousItem}</p>
+
+                <p>
+                  <strong>Suspicious item:</strong>{" "}
+                  {report.suspiciousItem}
+                </p>
+
                 <p>{report.description}</p>
+
                 <p>
                   <strong>Submitted:</strong>{" "}
                   {report.createdAt

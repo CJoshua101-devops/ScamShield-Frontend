@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 
-const API_URL = "http://localhost:5000/api/auth/forgot-password";
+const API_URL = "https://scamshield-backend-adfb.onrender.com/api/auth/forgot-password";
 
 function ForgotPassword() {
   const [email, setEmail] = useState("");

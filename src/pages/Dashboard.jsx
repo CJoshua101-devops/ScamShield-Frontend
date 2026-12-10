@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
 import "./Dashboard.css";
 
-const API_BASE_URL = "http://localhost:5000/api";
+const API_BASE_URL = "https://scamshield-backend-adfb.onrender.com/api";
 
 const dashboardItems = [
   {
