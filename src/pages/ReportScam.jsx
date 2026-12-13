@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-const API_URL = "https://scamshield-backend-adfb.onrender.com/api/scam-reports";
+const API_URL = "https://scam-shield-backend-api.vercel.app/api/scam-reports";
 function ReportScam() {
   const [formData, setFormData] = useState({
     category: "",

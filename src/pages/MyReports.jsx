@@ -3,8 +3,8 @@ import { Link } from "react-router-dom";
 import "./MyReports.css";
 
 const API_URL =
-  "https://scamshield-backend-adfb.onrender.com/api/scam-reports/my-reports";
-
+  "https://scam-shield-backend-api.vercel.app/api/scam-reports/my-reports";
+  
 function MyReports() {
   const [reports, setReports] = useState([]);
   const [loading, setLoading] = useState(true);

@@ -62,7 +62,7 @@ function ResetPassword() {
       setLoading(true);
 
       const response = await fetch(
-        "https://scamshield-backend-adfb.onrender.com/api/auth/reset-password",
+        "https://scam-shield-backend-api.vercel.app/api/auth/reset-password",
         {
           method: "POST",
           headers: {
