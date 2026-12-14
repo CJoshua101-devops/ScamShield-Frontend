@@ -2,8 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import "./MyReports.css";
 
-const API_URL =
-  "https://scam-shield-backend-api.vercel.app/api/scam-reports/my-reports";
+const API_URL = "https://scam-shield-backend-api.vercel.app/api/scam-reports/my-reports";
   
 function MyReports() {
   const [reports, setReports] = useState([]);
