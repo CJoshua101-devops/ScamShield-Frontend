@@ -68,6 +68,12 @@ function Dashboard() {
   const [reportLoading, setReportLoading] = useState(true);
   const [reportError, setReportError] = useState("");
 
+  // LEARNING PROGRESS
+
+const [learningProgress, setLearningProgress] = useState([]);
+const [learningLoading, setLearningLoading] = useState(true);
+const [learningError, setLearningError] = useState("");
+
   // Fetch the logged-in user's scam scan history.
   useEffect(() => {
     let isMounted = true;
@@ -169,8 +175,11 @@ function Dashboard() {
             ? data.reports
             : [];
 
-          setReportCount(reports.length);
-          setReportError("");
+          setReportCount(
+            typeof data.count === "number"
+              ? data.count
+              : reports.length
+          );
         }
       } catch (error) {
         if (isMounted) {
@@ -192,13 +201,86 @@ function Dashboard() {
     };
   }, []);
 
+  // Fetch the logged-in user's Academy learning progress.
+useEffect(() => {
+  let isMounted = true;
+
+  const fetchLearningProgress = async () => {
+    try {
+      const token = sessionStorage.getItem("scamshield_token");
+
+      if (!token) {
+        throw new Error("Your session has expired. Please log in again.");
+      }
+
+      const response = await fetch(
+        `${API_BASE_URL}/learning/progress`,
+        {
+          method: "GET",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+          },
+        }
+      );
+
+      const data = await response.json();
+
+      if (response.status === 401) {
+        throw new Error("Your session has expired. Please log in again.");
+      }
+
+      if (!response.ok || !data.success) {
+        throw new Error(
+          data.message || "Unable to retrieve learning progress."
+        );
+      }
+
+      if (isMounted) {
+        setLearningProgress(
+          Array.isArray(data.progress) ? data.progress : []
+        );
+        setLearningError("");
+      }
+    } catch (error) {
+      if (isMounted) {
+        setLearningError(
+          error.message || "Unable to retrieve learning progress."
+        );
+      }
+    } finally {
+      if (isMounted) {
+        setLearningLoading(false);
+      }
+    }
+  };
+
+  fetchLearningProgress();
+
+  return () => {
+    isMounted = false;
+  };
+}, []);
+
   // Count high-risk and critical-risk scan results.
   const securityAlerts = scanHistory.filter((scan) =>
     ["HIGH", "CRITICAL"].includes(
       String(scan.riskLevel || "").toUpperCase()
     )
   ).length;
+ 
+  // Calculate overall Academy learning progress.
+  const completedLessons = learningProgress.reduce(
+    (total, course) => total + (course.completedLessons || 0),
+    0
+  );
 
+   const totalAcademyLessons = 12;
+
+   const learningPercentage = Math.min(
+  100,
+  Math.round((completedLessons / totalAcademyLessons) * 100)
+ );
   const handleLogout = () => {
     logout();
     navigate("/login", { replace: true });
@@ -499,11 +581,21 @@ function Dashboard() {
 
               <span>Learning progress</span>
 
-              <strong>—</strong>
+              <strong>
+                {learningLoading
+                  ? "..."
+                  : learningError
+                    ? "—"
+                    : `${learningPercentage}%`}
+             </strong>
 
-              <small>
-                Course tracking not connected yet
-              </small>
+             <small>
+               {learningLoading
+                 ? "Loading learning progress..."
+                 : learningError
+                   ? "Unable to load learning progress"
+                   : `${completedLessons} of ${totalAcademyLessons} lessons completed`}
+             </small>
             </div>
 
           </div>

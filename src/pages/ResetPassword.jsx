@@ -62,7 +62,7 @@ function ResetPassword() {
       setLoading(true);
 
       const response = await fetch(
-        "https://scam-shield-backend-api.vercel.app/api/auth/reset-password",
+        "http://localhost:5000/api/auth/reset-password",
         {
           method: "POST",
           headers: {

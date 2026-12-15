@@ -36,7 +36,7 @@ function ScamChecker() {
       setFeedbackType("info");
 
       const response = await fetch(
-        "https://scam-shield-backend-api.vercel.app/api/scam/scan",
+        "http://localhost:5000/api/scam/scan",
         {
           method: "POST",
           headers: {
