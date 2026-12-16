@@ -1,36 +1,95 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
 
-:root {
+/* =====================================
+   SCAMSHIELD GLOBAL THEME SYSTEM
+===================================== */
+
+/* DARK MODE — DEFAULT */
+:root,
+:root[data-theme="dark"] {
   font-family: 'DM Sans', sans-serif;
-  color: #f4f7ff;
-  background: #080d1a;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  color-scheme: dark;
+
+  --app-bg: #080d1a;
+  --surface: #0d1b30;
+  --surface-secondary: #102039;
+  --surface-hover: #122947;
+
+  --text-primary: #f4f7ff;
+  --text-secondary: #a9bad0;
+  --text-muted: #71869f;
+
+  --border-color: rgba(148, 163, 184, 0.13);
+
+  --primary: #0ea5e9;
+  --primary-hover: #0284c7;
+  --accent: #38bdf8;
+
+  --input-bg: #102039;
+  --shadow-color: rgba(0, 0, 0, 0.2);
 }
 
+/* LIGHT MODE */
+:root[data-theme="light"] {
+  font-family: 'DM Sans', sans-serif;
+  color-scheme: light;
+
+  --app-bg: #f3f6fb;
+  --surface: #ffffff;
+  --surface-secondary: #f8fafc;
+  --surface-hover: #edf4fc;
+
+  --text-primary: #172338;
+  --text-secondary: #52647c;
+  --text-muted: #78899e;
+
+  --border-color: #e1e8f0;
+
+  --primary: #087dbb;
+  --primary-hover: #06699e;
+  --accent: #0284c7;
+
+  --input-bg: #ffffff;
+  --shadow-color: rgba(15, 23, 42, 0.08);
+}
+
+/* GLOBAL RESET */
 * {
   box-sizing: border-box;
 }
 
 html {
   min-width: 320px;
+  min-height: 100%;
   scroll-behavior: smooth;
+  background: var(--app-bg);
 }
 
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  background: var(--app-bg);
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 #root {
   width: 100%;
   min-height: 100vh;
+  background: var(--app-bg);
 }
 
 ::selection {
-  color: white;
+  color: #ffffff;
   background: #397ef0;
 }
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+

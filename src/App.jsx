@@ -360,7 +360,7 @@ function Footer() {
 
       <div className="footer-bottom">
         <span>
-          © {new Date().getFullYear()} ScamShield. All rights reserved.
+          ©️ {new Date().getFullYear()} ScamShield. All rights reserved.
         </span>
 
         <span>Detect. Understand. Prevent. Protect.</span>

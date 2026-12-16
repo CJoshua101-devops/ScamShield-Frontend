@@ -9,8 +9,6 @@ import {
 } from "react-router-dom";
 
 import "./index.css";
-
-import { ThemeProvider } from "./context/ThemeContext.jsx";
 import { AuthProvider } from "./context/AuthContext.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 
@@ -35,51 +33,47 @@ import MyReports from "./pages/MyReports.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <ThemeProvider>
-      <AuthProvider>
-        <BrowserRouter>
-          <Routes>
-            {/* PUBLIC ROUTES */}
-            <Route path="/" element={<App />} />
-            <Route path="/login" element={<Login />} />
-            <Route path="/register" element={<Register />} />
-            <Route
-              path="/forgot-password"
-              element={<ForgotPassword />}
-            />
-            <Route
-              path="/reset-password"
-              element={<ResetPassword />}
-            />
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          {/* PUBLIC ROUTES */}
+          <Route path="/" element={<App />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route
+            path="/forgot-password"
+            element={<ForgotPassword />}
+          />
+          <Route
+            path="/reset-password"
+            element={<ResetPassword />}
+          />
 
-            
-            {/* PROTECTED ROUTES */}
-            <Route element={<ProtectedRoute />}>
-              <Route path="/dashboard" element={<Dashboard />} />
-              <Route path="/scam-checker" element={<ScamChecker />} />
-              <Route path="/my-reports" element={<MyReports />} />
-           </Route>
+          {/* PROTECTED ROUTES */}
+          <Route element={<ProtectedRoute />}>
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/scam-checker" element={<ScamChecker />} />
+            <Route path="/my-reports" element={<MyReports />} />
+          </Route>
 
-            {/* OTHER SERVICE ROUTES */}
-            <Route
-              path="/scam-intelligence"
-              element={<ScamIntelligence />}
-            />
-            <Route path="/report-scam" element={<ReportScam />} />
-            <Route path="/academy" element={<Academy />} />
-            <Route path="/academy/:slug" element={<AcademyLesson />} />
-            <Route path="/victim-support" element={<VictimSupport />} />
-            
-            <Route
-              path="/customer-support"
-              element={<CustomerSupport />}
-            />
+          {/* OTHER SERVICE ROUTES */}
+          <Route
+            path="/scam-intelligence"
+            element={<ScamIntelligence />}
+          />
+          <Route path="/report-scam" element={<ReportScam />} />
+          <Route path="/academy" element={<Academy />} />
+          <Route path="/academy/:slug" element={<AcademyLesson />} />
+          <Route path="/victim-support" element={<VictimSupport />} />
+          <Route
+            path="/customer-support"
+            element={<CustomerSupport />}
+          />
 
-            {/* UNKNOWN ROUTES */}
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </BrowserRouter>
-      </AuthProvider>
-    </ThemeProvider>
+          {/* UNKNOWN ROUTES */}
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
   </StrictMode>
 );

@@ -1,4 +1,4 @@
- /* =====================================
+/* =====================================
    SCAMSHIELD USER DASHBOARD
 ===================================== */
 
@@ -580,8 +580,8 @@
   }
 }
 
-
 /* LOGIN SUCCESS NOTIFICATION */
+
 .login-success-notification {
   display: flex;
   align-items: center;
