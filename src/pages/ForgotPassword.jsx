@@ -1,7 +1,9 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 
-const API_URL = "http://localhost:5000/api/auth/forgot-password";
+// ScamShield deployed Vercel backend
+const API_URL =
+  "https://scam-shield-backend-api.vercel.app/api/auth/forgot-password";
 
 function ForgotPassword() {
   const [email, setEmail] = useState("");
@@ -68,9 +70,12 @@ function ForgotPassword() {
       console.error("Forgot password error:", error);
 
       setErrorMessage(
-        error.message ||
-          "Unable to connect to ScamShield. Please try again."
+        error.message === "Failed to fetch"
+          ? "Unable to connect to ScamShield. Please check your internet connection or try again later."
+          : error.message ||
+              "Unable to connect to ScamShield. Please try again."
       );
+
     } finally {
       setIsSubmitting(false);
     }
